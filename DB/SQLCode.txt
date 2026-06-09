@@ -1,0 +1,45 @@
+drop table if exists Users;
+drop table if exists Persons;
+drop table if exists Events;
+drop table if exists Authtokens;
+
+create table Users(	
+	username varchar(32) not null primary key,
+	password varchar(32) not null,
+	email varchar(64) not null,
+	firstName varchar(32) not null,
+	lastName varchar(32) not null,
+	gender varchar(1) not null,
+	personID varchar(32) not null
+);
+
+create table Persons
+(
+	personID varchar(32) not null primary key,
+	associatedUsername varchar(32) not null,
+	firstName varchar(32) not null,
+	lastName varchar(32) not null,
+	gender varchar(1) not null,
+	fatherID varchar(32),
+	motherID varchar(32),
+	spouseID varchar(32)
+);
+
+create table Events
+(
+	eventID varchar(32) not null primary key,
+	associatedUsername varchar(32) not null,
+	personID varchar(32) not null,
+	latitude float not null,
+	longitude float not null,
+	country varchar(32) not null,
+	city varchar(32) not null,
+	eventType varchar(32) not null,
+	year int not null
+);
+
+create table Authtokens
+(
+	authtoken varchar(32) not null primary key,
+	username varchar(32) not null
+);

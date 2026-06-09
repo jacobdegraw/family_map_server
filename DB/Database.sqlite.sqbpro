@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/jacob/OneDrive/Desktop/CS240/FamilyMapServer/DB/Database.sqlite" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="125"/><column_width id="3" width="2192"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,9:mainAuthtoken"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1">drop table if exists User;
+drop table if exists Person;
+drop table if exists Event;
+drop table if exists Authtoken;
+
+/*
+	Primary Keys
+	Null/Not NULL
+	AUTOINCREMENT
+	Foreign keys
+*/
+
+create table User(	
+	username varchar(32) not null primary key,
+	password varchar(32) not null,
+	email varchar(64) not null,
+	firstName varchar(32) not null,
+	lastName varchar(32) not null,
+	gender varchar(1) not null,
+	personID varchar(32) not null
+);
+
+create table Person
+(
+	personID varchar(32) not null primary key,
+	associatedUsername varchar(32) not null,
+	firstName varchar(32) not null,
+	lastName varchar(32) not null,
+	gender varchar(1) not null,
+	fatherID varchar(32) not null,
+	motherID varchar(32) not null,
+	spouseID varchar(32) not null
+);
+
+create table Event
+(
+	eventID varchar(32) not null primary key,
+	associatedUsername varchar(32) not null,
+	personID varchar(32) not null,
+	latitude float not null,
+	longitude float not null,
+	country varchar(32) not null,
+	city varchar(32) not null,
+	eventType varchar(32) not null,
+	year int not null
+);
+
+create table Authtoken
+(
+	authtoken varchar(32) not null,
+	username varchar(32) not null
+);
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
